@@ -7,14 +7,32 @@
 {% block content %}
 <h1>Все новости</h1>
 
-{% for post in news %}
-    <h2>
-        <a href="{% url 'news_detail' post.pk %}">
-            {{ post.title }}
-        </a>
-    </h2>
-{% empty %}
-    <p>Новостей пока нет.</p>
-{% endfor %}
+<h3>Всего новостей: {{ news|length }}</h3>
+
+<hr>
+
+{% if news %}
+    <table>
+        <tr>
+            <th>Заголовок</th>
+            <th>Дата публикации</th>
+            <th>Текст новости</th>
+        </tr>
+
+        {% for post in news %}
+            <tr>
+                <td>
+                    <a href="{% url 'news_detail' post.pk %}">
+                        {{ post.title }}
+                    </a>
+                </td>
+                <td>{{ post.time_posted|date:"d.m.Y" }}</td>
+                <td>{{ post.text|truncatewords:20 }}</td>
+            </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <h2>Новостей пока нет!</h2>
+{% endif %}
 
 {% endblock content %}
