@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}
+        News Portal
+        {% endblock title %}
+    </title>
+</head>
+<body>
+
+    <header>
+        <h1>News Portal</h1>
+
+        <nav>
+            <a href="{% url 'news_list' %}">Новости</a>
+        </nav>
+    </header>
+
+    <hr>
+
+    <main>
+        {% block content %}
+        {% endblock content %}
+    </main>
+
+    <hr>
+
+    <footer>
+        <p>NewsPaper — новостной портал</p>
+    </footer>
+
+</body>
+</html>

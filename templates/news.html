@@ -1,0 +1,20 @@
+{% extends 'default.html' %}
+
+{% block title %}
+Новости
+{% endblock title %}
+
+{% block content %}
+<h1>Все новости</h1>
+
+{% for post in news %}
+    <h2>
+        <a href="{% url 'news_detail' post.pk %}">
+            {{ post.title }}
+        </a>
+    </h2>
+{% empty %}
+    <p>Новостей пока нет.</p>
+{% endfor %}
+
+{% endblock content %}

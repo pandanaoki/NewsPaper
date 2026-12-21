@@ -1,0 +1,16 @@
+{% extends 'default.html' %}
+
+{% block title %}
+{{ post.title }}
+{% endblock title %}
+
+{% block content %}
+<h1>{{ post.title }}</h1>
+
+<p>Дата публикации: {{ post.time_posted }}</p>
+
+<p>{{ post.text }}</p>
+
+<a href="{% url 'news_list' %}">Вернуться к списку новостей</a>
+
+{% endblock content %}
