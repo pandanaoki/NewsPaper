@@ -1,38 +1,55 @@
-{% extends 'default.html' %}
+{% extends 'flatpages/default.html' %}
+{% load custom_filters %}
 
 {% block title %}
 Новости
 {% endblock title %}
 
 {% block content %}
-<h1>Все новости</h1>
+<h1 class="text-center mb-3">Все новости</h1>
 
-<h3>Всего новостей: {{ news|length }}</h3>
+<p class="text-center text-muted">
+    Всего новостей: {{ news|length }}
+</p>
 
 <hr>
 
 {% if news %}
-    <table>
-        <tr>
-            <th>Заголовок</th>
-            <th>Дата публикации</th>
-            <th>Текст новости</th>
-        </tr>
+    <div class="table-responsive">
+        <table class="table table-striped table-hover table-bordered align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Заголовок</th>
+                    <th>Дата публикации</th>
+                    <th>Текст новости</th>
+                </tr>
+            </thead>
 
-        {% for post in news %}
-            <tr>
-                <td>
-                    <a href="{% url 'news_detail' post.pk %}">
-                        {{ post.title }}
-                    </a>
-                </td>
-                <td>{{ post.time_posted|date:"d.m.Y" }}</td>
-                <td>{{ post.text|truncatewords:20 }}</td>
-            </tr>
-        {% endfor %}
-    </table>
+            <tbody>
+                {% for post in news %}
+                    <tr>
+                        <td>
+                            <a href="{% url 'news_detail' post.pk %}">
+                                {{ post.title|censor }}
+                            </a>
+                        </td>
+
+                        <td class="text-nowrap">
+                            {{ post.time_posted|date:"d.m.Y" }}
+                        </td>
+
+                        <td>
+                            {{ post.text|censor|truncatechars:20 }}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 {% else %}
-    <h2>Новостей пока нет!</h2>
+    <div class="alert alert-info text-center">
+        Новостей пока нет!
+    </div>
 {% endif %}
 
 {% endblock content %}

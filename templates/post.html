@@ -1,16 +1,37 @@
-{% extends 'default.html' %}
+{% extends 'flatpages/default.html' %}
+{% load custom_filters %}
 
 {% block title %}
-{{ post.title }}
+{{ post.title|censor }}
 {% endblock title %}
 
 {% block content %}
-<h1>{{ post.title }}</h1>
 
-<p>Дата публикации: {{ post.time_posted|date:"d.m.Y" }}</p>
+<article class="card shadow-sm">
+    <div class="card-body p-4">
 
-<p>{{ post.text }}</p>
+        <h1 class="text-center mb-3">
+            {{ post.title|censor }}
+        </h1>
 
-<a href="{% url 'news_list' %}">Вернуться к списку новостей</a>
+        <p class="text-center text-muted">
+            Дата публикации: {{ post.time_posted|date:"d.m.Y" }}
+        </p>
+
+        <hr>
+
+        <div class="fs-5">
+            {{ post.text|censor|linebreaks }}
+        </div>
+
+        <hr>
+
+        <a href="{% url 'news_list' %}"
+           class="btn btn-outline-dark">
+            Вернуться к списку новостей
+        </a>
+
+    </div>
+</article>
 
 {% endblock content %}
