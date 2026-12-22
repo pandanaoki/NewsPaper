@@ -6,7 +6,13 @@
 {% endblock title %}
 
 {% block content %}
-<h1 class="text-center mb-3">Все новости</h1>
+
+<h1 class="text-center mb-3">
+    {% block page_heading %}Все новости{% endblock page_heading %}
+</h1>
+
+{% block search_form %}
+{% endblock search_form %}
 
 <p class="text-center text-muted">
     Всего новостей: {{ paginator.count }}
