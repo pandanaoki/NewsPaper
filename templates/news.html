@@ -9,7 +9,8 @@
 <h1 class="text-center mb-3">Все новости</h1>
 
 <p class="text-center text-muted">
-    Всего новостей: {{ news|length }}
+    Всего новостей: {{ paginator.count }}
+    | На странице: {{ news|length }}
 </p>
 
 <hr>
@@ -51,5 +52,7 @@
         Новостей пока нет!
     </div>
 {% endif %}
+
+{% include 'pagination.html' %}
 
 {% endblock content %}

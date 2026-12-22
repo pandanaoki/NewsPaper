@@ -7,6 +7,7 @@ class NewsList(ListView):
     ordering = '-time_posted'
     template_name = 'news.html'
     context_object_name = 'news'
+    paginate_by = 10
 
     def get_queryset(self):
         return super().get_queryset().filter(type_of_post=type_news)
