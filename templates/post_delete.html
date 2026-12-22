@@ -1,0 +1,51 @@
+{% extends 'flatpages/default.html' %}
+{% load custom_filters %}
+
+{% block title %}
+    {{ page_title }}
+{% endblock title %}
+
+{% block content %}
+
+    <h1 class="text-center mb-4">{{ page_title }}</h1>
+
+    <div class="card shadow-sm border-danger">
+        <div class="card-body p-4">
+
+            <div class="alert alert-warning">
+                Вы действительно хотите удалить эту публикацию?
+                Это действие нельзя отменить.
+            </div>
+
+            <h3>{{ post.title|censor }}</h3>
+
+            <p class="text-muted">
+                Дата публикации:
+                {{ post.time_posted|date:"d.m.Y" }}
+            </p>
+
+            <p>
+                {{ post.text|censor|truncatewords:30 }}
+            </p>
+
+            <hr>
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                <button type="submit" class="btn btn-danger">
+                    Удалить
+                </button>
+
+                <a href="{% url 'news_list' %}"
+                   class="btn btn-outline-secondary">
+                    Отмена
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+{% endblock content %}

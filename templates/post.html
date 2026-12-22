@@ -26,10 +26,40 @@
 
         <hr>
 
-        <a href="{% url 'news_list' %}"
-           class="btn btn-outline-dark">
-            Вернуться к списку новостей
-        </a>
+        <div class="mt-4 d-flex flex-wrap gap-2">
+
+            <a href="{% url 'news_list' %}"
+               class="btn btn-outline-dark">
+                К списку новостей
+            </a>
+
+            {% if post.type_of_post == 'NEW' %}
+
+                <a href="{% url 'news_update' post.pk %}"
+                   class="btn btn-outline-primary">
+                    Редактировать
+                </a>
+
+                <a href="{% url 'news_delete' post.pk %}"
+                   class="btn btn-outline-danger">
+                    Удалить
+                </a>
+
+            {% elif post.type_of_post == 'ART' %}
+
+                <a href="{% url 'article_update' post.pk %}"
+                   class="btn btn-outline-primary">
+                    Редактировать
+                </a>
+
+                <a href="{% url 'article_delete' post.pk %}"
+                   class="btn btn-outline-danger">
+                    Удалить
+                </a>
+
+            {% endif %}
+
+        </div>
 
     </div>
 </article>
