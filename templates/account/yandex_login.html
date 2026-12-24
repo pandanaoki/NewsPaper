@@ -1,0 +1,27 @@
+{% load socialaccount %}
+
+{% get_providers as socialaccount_providers %}
+
+{% for provider in socialaccount_providers %}
+
+    {% if provider.id == 'yandex' %}
+
+        <hr>
+
+        <form method="post"
+              action="{% provider_login_url 'yandex' process='login' %}">
+
+            {% csrf_token %}
+
+            {{ redirect_field }}
+
+            <button type="submit"
+                    class="btn btn-warning w-100">
+                Войти через Яндекс
+            </button>
+
+        </form>
+
+    {% endif %}
+
+{% endfor %}

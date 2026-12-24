@@ -11,6 +11,10 @@ from .models import Post, type_news, type_arti
 from .forms import PostForm
 from .filters import PostFilter
 
+from django.contrib.auth.mixins import (
+    LoginRequiredMixin,
+    PermissionRequiredMixin,
+)
 
 class NewsList(ListView):
     model = Post
@@ -49,7 +53,8 @@ class NewsSearch(NewsList):
         context['filterset'] = self.filterset
         return context
 
-class NewsCreate(CreateView):
+class NewsCreate(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
+    permission_required = 'news.add_post'
     model = Post
     form_class = PostForm
     template_name = 'post_edit.html'
@@ -65,7 +70,8 @@ class NewsCreate(CreateView):
         return super().form_valid(form)
 
 
-class ArticleCreate(CreateView):
+class ArticleCreate(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
+    permission_required = 'news.add_post'
     model = Post
     form_class = PostForm
     template_name = 'post_edit.html'
@@ -80,7 +86,8 @@ class ArticleCreate(CreateView):
         post.type_of_post = type_arti
         return super().form_valid(form)
 
-class NewsUpdate(UpdateView):
+class NewsUpdate(LoginRequiredMixin, PermissionRequiredMixin, UpdateView):
+    permission_required = 'news.change_post'
     model = Post
     form_class = PostForm
     template_name = 'post_edit.html'
@@ -96,7 +103,8 @@ class NewsUpdate(UpdateView):
         )
 
 
-class ArticleUpdate(UpdateView):
+class ArticleUpdate(LoginRequiredMixin, PermissionRequiredMixin, UpdateView):
+    permission_required = 'news.change_post'
     model = Post
     form_class = PostForm
     template_name = 'post_edit.html'
@@ -111,7 +119,8 @@ class ArticleUpdate(UpdateView):
             type_of_post=type_arti
         )
 
-class NewsDelete(DeleteView):
+class NewsDelete(LoginRequiredMixin, PermissionRequiredMixin, DeleteView):
+    permission_required = 'news.delete_post'
     model = Post
     template_name = 'post_delete.html'
     success_url = reverse_lazy('news_list')
@@ -127,7 +136,8 @@ class NewsDelete(DeleteView):
         )
 
 
-class ArticleDelete(DeleteView):
+class ArticleDelete(LoginRequiredMixin, PermissionRequiredMixin, DeleteView):
+    permission_required = 'news.delete_post'
     model = Post
     template_name = 'post_delete.html'
     success_url = reverse_lazy('news_list')

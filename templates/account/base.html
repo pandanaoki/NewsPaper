@@ -1,0 +1,22 @@
+{% extends 'flatpages/default.html' %}
+
+{% block title %}
+    {% block head_title %}Личный кабинет{% endblock head_title %}
+{% endblock title %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-5">
+
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+
+                    {% block account_content %}
+                    {% endblock account_content %}
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+{% endblock content %}

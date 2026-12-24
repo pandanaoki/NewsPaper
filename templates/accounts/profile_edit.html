@@ -1,0 +1,30 @@
+{% extends 'account/base.html' %}
+
+{% block head_title %}
+    Редактирование профиля
+{% endblock head_title %}
+
+{% block account_content %}
+
+<h2 class="text-center mb-4">
+    Редактирование профиля
+</h2>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit" class="btn btn-dark">
+        Сохранить
+    </button>
+
+    <a href="{% url 'profile' %}"
+       class="btn btn-outline-secondary">
+        Отмена
+    </a>
+
+</form>
+
+{% endblock account_content %}
