@@ -1,0 +1,32 @@
+{% extends 'account/base.html' %}
+
+{% block head_title %}
+    Регистрация
+{% endblock head_title %}
+
+{% block account_content %}
+
+    <h2 class="text-center mb-4">Регистрация</h2>
+
+    <form method="post" action="{% url 'account_signup' %}">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        {{ redirect_field }}
+
+        <button type="submit" class="btn btn-dark w-100">
+            Зарегистрироваться
+        </button>
+
+    </form>
+    {% include 'account/yandex_login.html' %}
+    <hr>
+
+    <p class="text-center mb-0">
+        Уже есть аккаунт?
+        <a href="{{ login_url }}">Войти</a>
+    </p>
+
+{% endblock account_content %}

@@ -34,28 +34,32 @@
             </a>
 
             {% if post.type_of_post == 'NEW' %}
-
-                <a href="{% url 'news_update' post.pk %}"
-                   class="btn btn-outline-primary">
-                    Редактировать
-                </a>
-
-                <a href="{% url 'news_delete' post.pk %}"
-                   class="btn btn-outline-danger">
-                    Удалить
-                </a>
+                {% if perms.news.change_post %}
+                    <a href="{% url 'news_update' post.pk %}"
+                       class="btn btn-outline-primary">
+                        Редактировать
+                    </a>
+                {% endif %}
+                {% if perms.news.delete_post %}
+                    <a href="{% url 'news_delete' post.pk %}"
+                       class="btn btn-outline-danger">
+                        Удалить
+                    </a>
+                {% endif %}
 
             {% elif post.type_of_post == 'ART' %}
-
-                <a href="{% url 'article_update' post.pk %}"
-                   class="btn btn-outline-primary">
-                    Редактировать
-                </a>
-
-                <a href="{% url 'article_delete' post.pk %}"
-                   class="btn btn-outline-danger">
-                    Удалить
-                </a>
+                {% if perms.news.change_post %}
+                    <a href="{% url 'article_update' post.pk %}"
+                       class="btn btn-outline-primary">
+                        Редактировать
+                    </a>
+                {% endif %}
+                {% if perms.news.delete_post %}
+                    <a href="{% url 'article_delete' post.pk %}"
+                       class="btn btn-outline-danger">
+                        Удалить
+                    </a>
+                {% endif %}
 
             {% endif %}
 
