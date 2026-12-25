@@ -37,7 +37,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'news',
+    'news.apps.NewsConfig',
     'django_filters',
     'django.contrib.sites',
 
@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     'allauth.socialaccount.providers.yandex',
 
     'accounts.apps.AccountsConfig',
+    'django_apscheduler',
 ]
 
 MIDDLEWARE = [
@@ -137,10 +138,12 @@ STATICFILES_DIRS = [
 
 MAILERS = {
     'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+        #'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+        'BACKEND': 'accounts.email_backend.ReadableConsoleBackend',
     },
 }
 
+DEFAULT_FROM_EMAIL = 'News Portal <noreply@example.com>'
 # Authentication
 
 SITE_ID = 1
@@ -165,10 +168,18 @@ ACCOUNT_SIGNUP_FIELDS = [
 ]
 
 ACCOUNT_UNIQUE_EMAIL = True
-ACCOUNT_EMAIL_VERIFICATION = 'none'
+ACCOUNT_EMAIL_VERIFICATION = 'mandatory'
+ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED = False
+ACCOUNT_CONFIRM_EMAIL_ON_GET = False
 
 # Social authentication
 
 SOCIALACCOUNT_LOGIN_ON_GET = False
 SOCIALACCOUNT_EMAIL_AUTHENTICATION = False
 SOCIALACCOUNT_STORE_TOKENS = False
+
+SITE_URL = 'http://127.0.0.1:8000'
+
+# APScheduler
+APSCHEDULER_DATETIME_FORMAT = 'd.m.Y H:i:s'
+APSCHEDULER_RUN_NOW_TIMEOUT = 25

@@ -1,0 +1,24 @@
+{% load custom_filters %}
+{% autoescape off %}
+Здравствуйте, {{ username }}!
+
+Представляем еженедельный обзор публикаций News Portal.
+
+Период: {{ start_date|date:"d.m.Y" }} — {{ end_date|date:"d.m.Y" }}
+
+Всего новых публикаций: {{ publications|length }}
+
+{% for item in publications %}
+{{ forloop.counter }}. {{ item.post.title|censor }}
+
+Дата публикации: {{ item.post.time_posted|date:"d.m.Y" }}
+
+{{ item.post.text|censor|truncatewords:20 }}
+
+Читать полностью:
+{{ item.url }}
+
+{% endfor %}
+С уважением,
+команда News Portal.
+{% endautoescape %}

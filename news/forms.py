@@ -9,24 +9,18 @@ class PostForm(forms.ModelForm):
         model = Post
 
         fields = [
-            'author',
             'category',
             'title',
             'text',
         ]
 
         labels = {
-            'author': 'Автор',
             'category': 'Категории',
             'title': 'Заголовок',
             'text': 'Текст публикации',
         }
 
         widgets = {
-            'author': forms.Select(attrs={
-                'class': 'form-select',
-            }),
-
             'category': forms.SelectMultiple(attrs={
                 'class': 'form-select',
                 'size': 5,
@@ -46,12 +40,6 @@ class PostForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-
-        self.fields['author'].empty_label = 'Выберите автора'
-
-        self.fields['author'].label_from_instance = (
-            lambda author: author.user.username
-        )
 
         self.fields['category'].label_from_instance = (
             lambda category: category.name

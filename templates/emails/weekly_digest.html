@@ -1,0 +1,63 @@
+{% load custom_filters %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Еженедельный обзор News Portal</title>
+</head>
+<body style="font-family: Arial, sans-serif; color: #212529;">
+
+    <h1>News Portal</h1>
+    <hr>
+
+    <h2>Здравствуйте, {{ username }}!</h2>
+
+    <p>Представляем еженедельный обзор новых публикаций.</p>
+
+    <p>
+        <strong>Период:</strong>
+        {{ start_date|date:"d.m.Y" }} —
+        {{ end_date|date:"d.m.Y" }}
+    </p>
+
+    <p>
+        <strong>Всего новых публикаций:</strong>
+        {{ publications|length }}
+    </p>
+
+    {% for item in publications %}
+
+        <div style="border: 1px solid #dee2e6;
+                    border-radius: 6px;
+                    padding: 16px;
+                    margin-bottom: 16px;">
+
+            <h3>{{ item.post.title|censor }}</h3>
+
+            <p style="color: #6c757d;">
+                {{ item.post.time_posted|date:"d.m.Y" }}
+            </p>
+
+            <p>{{ item.post.text|censor|truncatewords:20 }}</p>
+
+            <a href="{{ item.url }}"
+               style="display: inline-block;
+                      padding: 10px 20px;
+                      background-color: #212529;
+                      color: #ffffff;
+                      text-decoration: none;
+                      border-radius: 6px;">
+                Читать полностью
+            </a>
+
+        </div>
+
+    {% endfor %}
+
+    <hr>
+
+    <p>С уважением, команда News Portal.</p>
+
+</body>
+</html>

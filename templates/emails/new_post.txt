@@ -1,0 +1,18 @@
+{% load custom_filters %}
+{% autoescape off %}
+Здравствуйте, {{ username }}!
+
+В интересующей вас категории появилась новая публикация.
+
+Название: {{ post.title|censor }}
+Категории: {{ categories }}
+Дата публикации: {{ post.time_posted|date:"d.m.Y" }}
+
+{{ post.text|censor|truncatewords:20 }}
+
+Читать полностью:
+{{ post_url }}
+
+С уважением,
+команда News Portal.
+{% endautoescape %}

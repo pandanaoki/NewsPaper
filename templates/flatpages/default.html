@@ -50,6 +50,11 @@
                             </a>
                         </li>
 
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'category_list' %}">
+                                Категории
+                            </a>
+                        </li>
                         {% if perms.news.add_post %}
 
                             <li class="nav-item">
@@ -106,6 +111,36 @@
 
         <!-- Page content -->
         <main class="container mt-5">
+            {% if messages %}
+                <div class="mt-3">
+
+                    {% for message in messages %}
+
+                        <div class="alert
+                                    {% if message.level_tag == 'error' %}
+                                        alert-danger
+                                    {% elif message.level_tag == 'debug' %}
+                                        alert-secondary
+                                    {% else %}
+                                        alert-{{ message.level_tag|default:'info' }}
+                                    {% endif %}
+                                    alert-dismissible fade show"
+                             role="alert">
+
+                            {{ message }}
+
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="alert"
+                                    aria-label="Закрыть">
+                            </button>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+            {% endif %}
             {% block content %}
             {% endblock content %}
         </main>

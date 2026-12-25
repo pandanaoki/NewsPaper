@@ -7,7 +7,7 @@ from django.views.generic import (
 )
 from django.urls import reverse_lazy
 
-from .models import Post, type_news, type_arti
+from .models import Post, Category, Author, type_news, type_arti
 from .forms import PostForm
 from .filters import PostFilter
 
@@ -15,6 +15,14 @@ from django.contrib.auth.mixins import (
     LoginRequiredMixin,
     PermissionRequiredMixin,
 )
+
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import get_object_or_404, redirect
+from django.views.decorators.http import require_POST
+from django.db import transaction
+
+from django.utils import timezone
+
 
 class NewsList(ListView):
     model = Post
@@ -64,9 +72,33 @@ class NewsCreate(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
         'page_title': 'Создание новости',
     }
 
+    @transaction.atomic
     def form_valid(self, form):
+        author, _ = Author.objects.get_or_create(
+            user=self.request.user
+        )
+
+        today = timezone.localdate()
+
+        news_count = Post.objects.filter(
+            author=author,
+            type_of_post=type_news,
+            time_posted__date=today,
+        ).count()
+
+        if news_count >= 3:
+            form.add_error(
+                None,
+                'Вы уже опубликовали три новости сегодня. '
+                'Попробуйте завтра.'
+            )
+
+            return self.form_invalid(form)
+
         post = form.save(commit=False)
+        post.author = author
         post.type_of_post = type_news
+
         return super().form_valid(form)
 
 
@@ -81,9 +113,33 @@ class ArticleCreate(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
         'page_title': 'Создание статьи',
     }
 
+    @transaction.atomic
     def form_valid(self, form):
+        author, _ = Author.objects.get_or_create(
+            user=self.request.user
+        )
+
+        today = timezone.localdate()
+
+        article_count = Post.objects.filter(
+            author=author,
+            type_of_post=type_arti,
+            time_posted__date=today,
+        ).count()
+
+        if article_count >= 3:
+            form.add_error(
+                None,
+                'Вы уже опубликовали три статьи сегодня. '
+                'Попробуйте завтра.'
+            )
+
+            return self.form_invalid(form)
+
         post = form.save(commit=False)
+        post.author = author
         post.type_of_post = type_arti
+
         return super().form_valid(form)
 
 class NewsUpdate(LoginRequiredMixin, PermissionRequiredMixin, UpdateView):
@@ -146,6 +202,52 @@ class ArticleDelete(LoginRequiredMixin, PermissionRequiredMixin, DeleteView):
     extra_context = {
         'page_title': 'Удаление статьи',
     }
+
+    def get_queryset(self):
+        return super().get_queryset().filter(
+            type_of_post=type_arti
+        )
+
+class CategoryList(ListView):
+    model = Category
+    template_name = 'categories.html'
+    context_object_name = 'categories'
+    ordering = 'name'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        if self.request.user.is_authenticated:
+            context['subscribed_category_ids'] = set(
+                self.request.user.subscribed_categories.values_list(
+                    'pk', flat=True
+                )
+            )
+        else:
+            context['subscribed_category_ids'] = set()
+
+        return context
+
+@login_required
+@require_POST
+def subscribe_category(request, pk):
+    category = get_object_or_404(Category, pk=pk)
+    category.subscribers.add(request.user)
+
+    return redirect('category_list')
+
+@login_required
+@require_POST
+def unsubscribe_category(request, pk):
+    category = get_object_or_404(Category, pk=pk)
+    category.subscribers.remove(request.user)
+
+    return redirect('category_list')
+
+class ArticleDetail(DetailView):
+    model = Post
+    template_name = 'post.html'
+    context_object_name = 'post'
 
     def get_queryset(self):
         return super().get_queryset().filter(

@@ -1,0 +1,105 @@
+{% extends 'flatpages/default.html' %}
+{% load account %}
+
+{% block title %}
+Активация аккаунта
+{% endblock title %}
+
+{% block content %}
+
+<div class="row justify-content-center mt-5 mb-5">
+    <div class="col-12 col-md-8 col-lg-6">
+
+        <div class="card shadow-sm">
+            <div class="card-body p-4 text-center">
+
+                <h2 class="mb-4">
+                    Активация аккаунта
+                </h2>
+
+                {% if confirmation %}
+
+                    {% if can_confirm %}
+
+                        {% user_display confirmation.email_address.user as user_display %}
+
+                        <p>
+                            Здравствуйте, <strong>{{ user_display }}</strong>!
+                        </p>
+
+                        <p>
+                            Подтвердите указанный при регистрации
+                            адрес электронной почты:
+                        </p>
+
+                        <div class="alert alert-light border">
+                            <strong>
+                                {{ confirmation.email_address.email }}
+                            </strong>
+                        </div>
+
+                        <form method="post"
+                              action="{% url 'account_confirm_email' confirmation.key %}">
+
+                            {% csrf_token %}
+                            {{ redirect_field }}
+
+                            <button type="submit"
+                                    class="btn btn-dark w-100">
+                                Подтвердить электронную почту
+                            </button>
+
+                        </form>
+
+                    {% else %}
+
+                        <div class="alert alert-warning">
+                            Этот адрес невозможно подтвердить,
+                            поскольку он уже подтверждён
+                            для другого аккаунта.
+                        </div>
+
+                        <a href="{% url 'account_login' %}"
+                           class="btn btn-dark w-100">
+                            Перейти ко входу
+                        </a>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <div class="alert alert-danger">
+                        Ссылка активации недействительна,
+                        уже использована или срок её действия истёк.
+                    </div>
+
+                    {% if user.is_authenticated %}
+
+                        <a href="{% url 'account_email' %}"
+                           class="btn btn-dark w-100">
+                            Управление электронной почтой
+                        </a>
+
+                    {% else %}
+
+                        <a href="{% url 'account_login' %}"
+                           class="btn btn-dark w-100">
+                            Перейти ко входу
+                        </a>
+
+                    {% endif %}
+
+                {% endif %}
+
+                <a href="{% url 'news_list' %}"
+                   class="btn btn-outline-secondary w-100 mt-2">
+                    К новостям
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock content %}

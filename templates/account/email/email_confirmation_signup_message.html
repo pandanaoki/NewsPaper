@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Добро пожаловать в News Portal</title>
+</head>
+<body style="font-family: Arial, sans-serif; color: #212529;">
+
+    <h1>News Portal</h1>
+    <hr>
+
+    <h2>Здравствуйте, {{ user.username }}!</h2>
+
+    <p>
+        Спасибо за регистрацию на нашем новостном портале.
+    </p>
+
+    <p>
+        Для активации аккаунта подтвердите свою электронную почту.
+    </p>
+
+    <p>
+        <a href="{{ activate_url }}"
+           style="display: inline-block;
+                  padding: 12px 24px;
+                  background-color: #212529;
+                  color: #ffffff;
+                  text-decoration: none;
+                  border-radius: 6px;">
+            Подтвердить электронную почту
+        </a>
+    </p>
+
+    <p>
+        Если вы не регистрировались на нашем портале,
+        просто проигнорируйте это письмо.
+    </p>
+
+    <hr>
+
+    <p>С уважением, команда News Portal.</p>
+
+</body>
+</html>

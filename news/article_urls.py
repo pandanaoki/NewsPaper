@@ -4,6 +4,7 @@ from .views import (
     ArticleCreate,
     ArticleUpdate,
     ArticleDelete,
+    ArticleDetail,
 )
 
 
@@ -23,4 +24,8 @@ urlpatterns = [
         ArticleDelete.as_view(),
         name='article_delete'
     ),
+    path(
+        '<int:pk>', 
+         ArticleDetail.as_view(),
+         name='article_detail'),
 ]

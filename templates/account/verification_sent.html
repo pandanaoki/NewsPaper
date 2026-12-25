@@ -1,0 +1,50 @@
+{% extends 'flatpages/default.html' %}
+
+{% block title %}
+Подтверждение электронной почты
+{% endblock title %}
+
+{% block content %}
+
+<div class="row justify-content-center mt-5 mb-5">
+    <div class="col-12 col-md-8 col-lg-6">
+
+        <div class="card shadow-sm">
+            <div class="card-body p-4 text-center">
+
+                <h2 class="mb-4">
+                    Подтвердите электронную почту
+                </h2>
+
+                <div class="alert alert-info">
+                    Письмо с подтверждением подготовлено.
+                </div>
+
+                <p>
+                    Перейдите по ссылке из письма,
+                    чтобы завершить регистрацию
+                    на портале News Portal.
+                </p>
+
+                <p class="text-muted">
+                    После подтверждения электронной почты
+                    вы сможете войти в свой аккаунт.
+                </p>
+
+                <a href="{% url 'account_login' %}"
+                   class="btn btn-dark w-100 mt-3">
+                    Перейти ко входу
+                </a>
+
+                <a href="{% url 'news_list' %}"
+                   class="btn btn-outline-secondary w-100 mt-2">
+                    К новостям
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock content %}
