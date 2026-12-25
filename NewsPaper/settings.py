@@ -47,7 +47,6 @@ INSTALLED_APPS = [
     'allauth.socialaccount.providers.yandex',
 
     'accounts.apps.AccountsConfig',
-    'django_apscheduler',
 ]
 
 MIDDLEWARE = [
@@ -180,6 +179,17 @@ SOCIALACCOUNT_STORE_TOKENS = False
 
 SITE_URL = 'http://127.0.0.1:8000'
 
-# APScheduler
-APSCHEDULER_DATETIME_FORMAT = 'd.m.Y H:i:s'
-APSCHEDULER_RUN_NOW_TIMEOUT = 25
+
+# Celery
+CELERY_BROKER_URL = 'redis://127.0.0.1:6379/0'
+CELERY_RESULT_BACKEND = 'redis://127.0.0.1:6379/1'
+
+CELERY_ACCEPT_CONTENT = ['json']
+CELERY_TASK_SERIALIZER = 'json'
+CELERY_RESULT_SERIALIZER = 'json'
+
+CELERY_TIMEZONE = TIME_ZONE
+CELERY_ENABLE_UTC = True
+
+CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP = True
+CELERY_RESULT_EXPIRES = 3600

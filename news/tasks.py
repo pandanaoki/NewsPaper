@@ -1,15 +1,21 @@
 from datetime import timedelta
 
 from django.utils import timezone
-from django_apscheduler import util
+
 
 from allauth.account.models import EmailAddress
 
 from .models import Post
-from .notifications import get_post_url, send_template_email
-from django_apscheduler.models import DjangoJobExecution
 
-@util.close_old_connections
+
+from celery import shared_task
+
+from .notifications import (
+    get_post_url,
+    send_template_email,
+    send_new_post_notification,
+)
+
 def send_weekly_digest():
     end_date = timezone.now()
     start_date = end_date - timedelta(days=7)
@@ -58,8 +64,13 @@ def send_weekly_digest():
 
     print(f'Еженедельная рассылка завершена. Писем: {sent_count}')
 
-@util.close_old_connections
-def delete_old_job_executions(max_age=604800):
-    DjangoJobExecution.objects.delete_old_job_executions(
-        max_age
-    )
+
+
+
+@shared_task(ignore_result=True)
+def send_new_post_notification_task(post_id):
+    send_new_post_notification(post_id)
+
+@shared_task(ignore_result=True)
+def send_weekly_digest_task():
+    send_weekly_digest()
